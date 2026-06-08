@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halal Catering Opportunity Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0f0d; --surf:#14181500; --card:#151b16; --cardhi:#1b231c;
+    --line:#28312a; --linehi:#3a463c;
+    --tx:#f0efe8; --mut:#9aa49b; --faint:#5f6a61;
+    --green:#57a86a; --greendk:#3f7d4e; --gold:#d9a94e;
+    --office:#6fa6d8; --med:#df8e7c; --campus:#b896da; --halal:#d9a94e; --retail:#7fbf9c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  .serif{font-family:'Fraunces',Georgia,serif}
+
+  /* hero */
+  header{padding:46px 0 30px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--green);font-weight:600}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1.04;margin:10px 0 14px;letter-spacing:-0.5px}
+  .lede{color:var(--mut);font-size:16px;max-width:560px}
+
+  /* search form */
+  .finder{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .finder label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);font-weight:600;margin-bottom:7px}
+  .frow{display:flex;gap:10px;flex-wrap:wrap}
+  .finder input[type=text]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--tx);font-family:inherit;font-size:15px;padding:13px 14px;outline:none;transition:.15s}
+  .finder input[type=text]:focus{border-color:var(--green)}
+  .finder select{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--tx);font-family:inherit;font-size:14px;padding:13px 12px;outline:none}
+  .btn{background:var(--green);color:#08110a;border:none;border-radius:10px;font-family:inherit;font-weight:600;font-size:15px;padding:13px 22px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .btn:hover{background:#67bd7b}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .opts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .hint{font-size:12px;color:var(--faint);margin-top:12px}
+  .examples{font-size:12.5px;color:var(--mut);margin-top:10px}
+  .examples a{color:var(--green);text-decoration:none;border-bottom:1px dotted var(--greendk);cursor:pointer}
+  .examples a:hover{color:var(--tx)}
+
+  /* status */
+  .status{margin-top:18px;font-size:14px;color:var(--mut);display:none}
+  .status.show{display:block}
+  .status.err{color:var(--med)}
+  .spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--linehi);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* stats */
+  .stats{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .stat{flex:1;min-width:110px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat .n{font-family:'Fraunces',serif;font-weight:800;font-size:26px;color:var(--gold)}
+  .stat .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+  section{padding:30px 0}
+  .eyebrow{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:14px}
+  .h2{font-family:'Fraunces',serif;font-weight:600;font-size:24px;margin-bottom:6px}
+
+  /* legend / filters */
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:16px}
+  .legend button{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 13px;color:var(--mut);font-family:inherit;font-size:12.5px;cursor:pointer;transition:.15s}
+  .legend button.off{opacity:.4}
+  .legend button:hover{border-color:var(--linehi);color:var(--tx)}
+  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  /* store card */
+  .store{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+  .store-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+  .store-name{font-family:'Fraunces',serif;font-weight:700;font-size:21px}
+  .store-addr{font-size:13px;color:var(--mut);margin-top:3px}
+  .badge{font-size:11px;font-weight:600;color:var(--bg);background:var(--gold);border-radius:20px;padding:5px 11px;white-space:nowrap}
+  .lead{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .lead:last-child{border-bottom:none}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex-shrink:0}
+  .lead .nm{font-weight:600;font-size:14.5px}
+  .lead .nm a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--linehi)}
+  .lead .nm a:hover{color:var(--green)}
+  .lead .meta{font-size:12.5px;color:var(--mut);margin-top:1px}
+  .lead .right{margin-left:auto;text-align:right;white-space:nowrap;align-self:center}
+  .lead .dist{font-size:12.5px;color:var(--tx);font-weight:600}
+  .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--faint);font-weight:600;display:block;margin-top:2px}
+  .cat-head{font-family:'Fraunces',serif;font-weight:600;font-size:15px;color:var(--mut);margin:18px 0 2px;display:flex;align-items:center;gap:8px}
+  .cat-head i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut);font-size:14px}
+
+  /* cta */
+  .cta{background:linear-gradient(160deg,#16201a,#121712);border:1px solid var(--greendk);border-radius:16px;padding:24px;margin-top:8px}
+  .cta h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin-bottom:8px}
+  .cta p{font-size:14px;color:var(--mut);margin-bottom:6px}
+  .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .actions .btn{background:transparent;color:var(--tx);border:1px solid var(--greendk)}
+  .actions .btn:hover{background:var(--cardhi)}
+  footer .disc{font-size:11px;color:var(--faint);margin-top:22px;padding-bottom:40px;line-height:1.6}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">Catering Opportunity Finder</div>
+  <h1 class="serif">Find halal catering demand around any restaurant</h1>
+  <p class="lede">Enter a restaurant address. We'll map the offices, hospitals, campuses, mosques, and event venues within delivery range — and rank where halal Mexican catering can win.</p>
+
+  <div class="finder">
+    <label for="addr">Restaurant address</label>
+    <div class="frow">
+      <input id="addr" type="text" placeholder="e.g. 112 W 38th St, New York, NY" autocomplete="off">
+      <select id="radius" title="Search radius">
+        <option value="1000">Within 1 km</option>
+        <option value="1500" selected>Within 1.5 km</option>
+        <option value="2500">Within 2.5 km</option>
+        <option value="4000">Within 4 km</option>
+      </select>
+      <button class="btn" id="go">Find opportunities</button>
+    </div>
+    <div class="examples">Try:
+      <a data-ex="112 W 38th St, New York, NY">Midtown Manhattan</a> ·
+      <a data-ex="58 W Fordham Rd, Bronx, NY">Fordham, Bronx</a> ·
+      <a data-ex="2215 Central Park Ave, Yonkers, NY">Yonkers</a>
+    </div>
+    <div class="hint">Free &amp; keyless — geocoding by OpenStreetMap Nominatim, nearby places by the Overpass API. No data leaves your browser except those lookups.</div>
+    <div class="status" id="status"></div>
+  </div>
+</div></header>
+
+<main id="results" class="hidden">
+<section><div class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section><div class="wrap" id="cards"></div></section>
+
+<section><div class="wrap">
+  <div class="cta">
+    <h3 class="serif">Your halal certification is the edge</h3>
+    <p>Few caterers near these targets can serve <b>certified-halal Mexican</b>. Mosques run iftars and Eid gatherings; diverse hospitals, offices, and campuses all need halal-friendly options. That's a lane with little competition.</p>
+    <p>Pick two or three targets to start — the densest office cluster for weekday volume, the nearest large hospital for scale, and your closest mosque for Ramadan and Eid peaks.</p>
+    <div class="actions">
+      <button class="btn" id="print">Save / print this brief</button>
+      <button class="btn" id="csv">Export targets (CSV)</button>
+    </div>
+  </div>
+  <footer><p class="disc">Targets are nearby organizations within delivery range, surfaced from OpenStreetMap data as catering prospects to approach — not existing accounts. Coverage and details depend on community-maintained map data and are approximate; confirm before outreach.</p></footer>
+</div></section>
+</main>
+
+<script>
+/* ---------- category model ---------- */
+const CATS = {
+  office:  {label:'Office / Corporate', color:'#6fa6d8', tag:'Office'},
+  med:     {label:'Hospital / Medical', color:'#df8e7c', tag:'Medical'},
+  campus:  {label:'Campus',             color:'#b896da', tag:'Campus'},
+  halal:   {label:'Halal community',    color:'#d9a94e', tag:'Halal'},
+  retail:  {label:'Retail / Events',    color:'#7fbf9c', tag:'Events'},
+};
+// display + scoring order: halal first (the edge), then volume targets
+const CAT_ORDER = ['halal','med','office','campus','retail'];
+
+let LAST = []; // last result set for export
+let active = new Set(Object.keys(CATS));
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function setStatus(html, isErr){
+  const el = $('#status');
+  el.className = 'status show' + (isErr?' err':'');
+  el.innerHTML = html;
+}
+function clearStatus(){ $('#status').className = 'status'; }
+
+function haversine(lat1,lon1,lat2,lon2){
+  const R=6371000, toR=Math.PI/180;
+  const dLat=(lat2-lat1)*toR, dLon=(lon2-lon1)*toR;
+  const a=Math.sin(dLat/2)**2+Math.cos(lat1*toR)*Math.cos(lat2*toR)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+function fmtDist(m){
+  if(m<1000) return Math.round(m/10)*10 + ' m';
+  return (m/1000).toFixed(m<10000?1:0) + ' km';
+}
+
+/* ---------- classification of an OSM element ---------- */
+function classify(t){
+  const v = k => (t[k]||'').toLowerCase();
+  // Halal community: Muslim places of worship / Islamic centers
+  if(v('religion')==='muslim') return 'halal';
+  const nm = v('name');
+  if((t.amenity==='place_of_worship'||t.building==='mosque'||t.amenity==='community_centre') &&
+     /(masjid|mosque|islam|muslim|musalla|musallah)/.test(nm)) return 'halal';
+  if(t.shop==='supermarket' && /halal/.test(nm)) return 'halal';
+
+  // Medical
+  if(t.amenity==='hospital' || t.healthcare==='hospital' || t.building==='hospital') return 'med';
+  if(t.amenity==='clinic' || t.healthcare==='clinic' || t.amenity==='doctors') return 'med';
+
+  // Campus
+  if(t.amenity==='university' || t.amenity==='college' || t.building==='university') return 'campus';
+  if(t.office==='educational_institution') return 'campus';
+
+  // Retail / events
+  if(t.shop==='mall' || t.amenity==='marketplace') return 'retail';
+  if(t.tourism==='hotel' && (t.conference==='yes'||t.amenity==='conference_centre')) return 'retail';
+  if(t.amenity==='conference_centre' || t.amenity==='events_venue' || t.amenity==='exhibition_centre') return 'retail';
+  if(t.tourism==='hotel') return 'retail';
+
+  // Office / corporate (catch-all last)
+  if(t.office && t.office!=='no') return 'office';
+  if(t.building==='office' || t.building==='commercial') return 'office';
+  return null;
+}
+
+// rough draw-power weight to rank within a category
+function weight(t, cat){
+  let w = 0;
+  if(cat==='med'){ if(t.amenity==='hospital'||t.building==='hospital') w+=50; else w+=12; }
+  if(cat==='campus'){ if(t.amenity==='university') w+=40; else w+=20; }
+  if(cat==='halal'){ w+=30; if(t.amenity==='place_of_worship') w+=10; }
+  if(cat==='retail'){ if(t.shop==='mall') w+=25; else if(t.amenity==='marketplace') w+=15; else w+=8; }
+  if(cat==='office'){ w+= (t.building==='office'?10:6); }
+  if(t.name) w+=5;
+  return w;
+}
+
+function describe(t, cat){
+  const bits=[];
+  const street=[t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' ');
+  if(street) bits.push(street);
+  if(cat==='med'){ if(t.amenity==='hospital') bits.push('Hospital — large recurring staff orders'); else bits.push('Clinic / medical office'); }
+  if(cat==='campus'){ if(t.amenity==='university') bits.push('University — student orgs & department events'); else bits.push('College campus'); }
+  if(cat==='halal'){ bits.push('Mosque / Islamic center — iftars, Eid & community catering'); }
+  if(cat==='retail'){ if(t.shop==='mall') bits.push('Shopping mall — retail employers & store events'); else if(t.tourism==='hotel') bits.push('Hotel — meeting & group catering'); else bits.push('Event / conference venue'); }
+  if(cat==='office'){ const ty=t.office&&t.office!=='yes'?t.office.replace(/_/g,' '):'office'; bits.push('Corporate '+ty+' — weekday team lunches'); }
+  return bits.join(' · ');
+}
+
+/* ---------- Overpass query ---------- */
+function overpassQL(lat,lon,r){
+  return `[out:json][timeout:50];
+(
+  nwr(around:${r},${lat},${lon})[amenity=place_of_worship][religion=muslim];
+  nwr(around:${r},${lat},${lon})[building=mosque];
+  nwr(around:${r},${lat},${lon})[amenity=hospital];
+  nwr(around:${r},${lat},${lon})[healthcare=hospital];
+  nwr(around:${r},${lat},${lon})[amenity=clinic];
+  nwr(around:${r},${lat},${lon})[amenity=university];
+  nwr(around:${r},${lat},${lon})[amenity=college];
+  nwr(around:${r},${lat},${lon})[shop=mall];
+  nwr(around:${r},${lat},${lon})[amenity=marketplace];
+  nwr(around:${r},${lat},${lon})[tourism=hotel];
+  nwr(around:${r},${lat},${lon})[amenity=conference_centre];
+  nwr(around:${r},${lat},${lon})[amenity=events_venue];
+  nwr(around:${r},${lat},${lon})[office][office!=no];
+);
+out center tags 400;`;
+}
+
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+];
+
+async function overpass(ql){
+  let lastErr;
+  for(const url of OVERPASS){
+    try{
+      const res = await fetch(url, {method:'POST', body:'data='+encodeURIComponent(ql)});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      return await res.json();
+    }catch(e){ lastErr=e; }
+  }
+  throw lastErr || new Error('All Overpass endpoints failed');
+}
+
+async function geocode(q){
+  const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q='+encodeURIComponent(q);
+  const res = await fetch(url, {headers:{'Accept':'application/json'}});
+  if(!res.ok) throw new Error('Geocoding failed ('+res.status+')');
+  const j = await res.json();
+  if(!j.length) throw new Error('Address not found. Try adding the city and state.');
+  return j[0];
+}
+
+/* ---------- main search ---------- */
+async function search(){
+  const q = $('#addr').value.trim();
+  if(!q){ setStatus('Enter a restaurant address to begin.', true); return; }
+  const r = parseInt($('#radius').value,10);
+  $('#go').disabled = true;
+  $('#results').classList.add('hidden');
+  try{
+    setStatus('<span class="spinner"></span>Locating address…');
+    const geo = await geocode(q);
+    const lat=parseFloat(geo.lat), lon=parseFloat(geo.lon);
+
+    setStatus('<span class="spinner"></span>Scanning '+(r/1000)+' km around <b>'+esc(geo.display_name.split(',').slice(0,3).join(','))+'</b>…');
+    const data = await overpass(overpassQL(lat,lon,r));
+
+    const seen = new Set();
+    const items = [];
+    for(const el of (data.elements||[])){
+      const t = el.tags||{};
+      if(!t.name) continue; // skip unnamed
+      const cat = classify(t);
+      if(!cat) continue;
+      const plat = el.lat ?? el.center?.lat, plon = el.lon ?? el.center?.lon;
+      if(plat==null||plon==null) continue;
+      const key = (t.name||'')+'@'+plat.toFixed(4)+','+plon.toFixed(4);
+      if(seen.has(key)) continue; seen.add(key);
+      const dist = haversine(lat,lon,plat,plon);
+      if(dist>r*1.05) continue;
+      items.push({name:t.name, cat, dist, lat:plat, lon:plon, tags:t,
+                  desc:describe(t,cat), score:weight(t,cat) - dist/120});
+    }
+
+    items.sort((a,b)=> a.cat===b.cat ? b.score-a.score : 0);
+    LAST = items;
+    render(geo, items, r);
+    clearStatus();
+  }catch(e){
+    setStatus('⚠️ '+esc(e.message||String(e))+' — please try again in a moment.', true);
+  }finally{
+    $('#go').disabled = false;
+  }
+}
+
+/* ---------- render ---------- */
+function render(geo, items, r){
+  $('#results').classList.remove('hidden');
+
+  // stats
+  const byCat = {};
+  CAT_ORDER.forEach(c=>byCat[c]=items.filter(i=>i.cat===c));
+  const stats = [
+    {n: items.length, l:'Targets found'},
+    {n: byCat.halal.length, l:'Halal communities'},
+    {n: byCat.med.length + byCat.campus.length, l:'Hospitals & campuses'},
+    {n: byCat.office.length, l:'Offices nearby'},
+  ];
+  $('#stats').innerHTML = stats.map(s=>`<div class="stat"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join('');
+
+  // legend / filters
+  $('#legend').innerHTML = CAT_ORDER.map(c=>{
+    const on = active.has(c);
+    return `<button data-cat="${c}" class="${on?'':'off'}"><i style="background:${CATS[c].color}"></i>${CATS[c].label} (${byCat[c].length})</button>`;
+  }).join('');
+
+  // a "store" header card for the searched restaurant
+  const short = geo.display_name.split(',').slice(0,4).join(',');
+  const topCat = CAT_ORDER.filter(c=>byCat[c].length).sort((a,b)=>byCat[b].length-byCat[a].length)[0];
+  const badgeMap = {halal:'Halal community hub', med:'Hospital volume', office:'Office-lunch engine', campus:'Campus + community', retail:'Retail + events'};
+  let html = `<div class="store">
+    <div class="store-top">
+      <div><div class="store-name serif">${esc(geo.display_name.split(',')[0]||'Your location')}</div>
+      <div class="store-addr">${esc(short)}</div></div>
+      <div class="badge">${badgeMap[topCat]||'Opportunity map'}</div>
+    </div>`;
+
+  if(!items.length){
+    html += `<div class="empty" style="margin-top:14px">No mapped catering targets found in this radius. Try a wider radius, or a more specific address (with city &amp; state).</div></div>`;
+    $('#cards').innerHTML = html;
+    bindLegend(geo,items,r);
+    return;
+  }
+
+  for(const c of CAT_ORDER){
+    const list = byCat[c];
+    if(!list.length || !active.has(c)) continue;
+    html += `<div class="cat-head"><i style="background:${CATS[c].color}"></i>${CATS[c].label}</div>`;
+    for(const it of list.slice(0,8)){
+      const maps = `https://www.openstreetmap.org/?mlat=${it.lat}&mlon=${it.lon}#map=18/${it.lat}/${it.lon}`;
+      html += `<div class="lead">
+        <span class="dot" style="background:${CATS[c].color}"></span>
+        <div><div class="nm"><a href="${maps}" target="_blank" rel="noopener">${esc(it.name)}</a></div>
+        <div class="meta">${esc(it.desc)}</div></div>
+        <div class="right"><div class="dist">${fmtDist(it.dist)}</div><span class="tag">${CATS[c].tag}</span></div>
+      </div>`;
+    }
+  }
+  html += `</div>`;
+  $('#cards').innerHTML = html;
+  bindLegend(geo,items,r);
+  $('#results').scrollIntoView({behavior:'smooth'});
+}
+
+function bindLegend(geo,items,r){
+  $('#legend').querySelectorAll('button').forEach(b=>{
+    b.onclick = ()=>{
+      const c=b.dataset.cat;
+      if(active.has(c)) active.delete(c); else active.add(c);
+      if(active.size===0) active = new Set(Object.keys(CATS));
+      render(geo, items, r);
+    };
+  });
+}
+
+/* ---------- export ---------- */
+function toCSV(){
+  if(!LAST.length) return;
+  const rows = [['Name','Category','Distance (m)','Latitude','Longitude','Notes']];
+  LAST.forEach(i=>rows.push([i.name, CATS[i.cat].label, Math.round(i.dist), i.lat, i.lon, i.desc]));
+  const csv = rows.map(r=>r.map(f=>`"${String(f).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'catering-targets.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- wire up ---------- */
+$('#go').onclick = search;
+$('#addr').addEventListener('keydown', e=>{ if(e.key==='Enter') search(); });
+document.querySelectorAll('.examples a').forEach(a=>{
+  a.onclick = ()=>{ $('#addr').value = a.dataset.ex; search(); };
+});
+$('#print').onclick = ()=>window.print();
+$('#csv').onclick = toCSV;
+</script>
+</body>
+</html>
