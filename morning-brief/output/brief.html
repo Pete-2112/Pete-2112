@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Morning Brief — Monday, May 11, 2026</title>
+  <style>
+  :root {
+    --bg:       #0d1117;
+    --surface:  #161b22;
+    --surface2: #21262d;
+    --border:   #30363d;
+    --text:     #e6edf3;
+    --muted:    #8b949e;
+    --accent:   #58a6ff;
+    --green:    #3fb950;
+    --red:      #f85149;
+    --gold:     #d29922;
+    --radius:   10px;
+    --shadow:   0 4px 16px rgba(0,0,0,.45);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .site-header {
+    background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .site-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .site-header h1 span { color: var(--accent); }
+  .header-meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: right;
+  }
+  .header-meta strong { color: var(--text); display: block; font-size: 1rem; }
+
+  /* Nav pills */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .nav-bar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .15s, border-color .15s;
+  }
+  .nav-bar a:hover { color: var(--text); border-color: var(--border); }
+  .nav-bar a.active { color: var(--accent); border-color: var(--accent); }
+
+  /* Main layout */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 40px 64px;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--surface2);
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+
+  /* Two-col news grid */
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  @media (max-width: 900px) { .news-grid { grid-template-columns: 1fr; } }
+
+  .news-panel {}
+
+  /* News cards */
+  .news-card {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .news-card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent)20; }
+  .card-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .card-body { flex: 1; min-width: 0; }
+  .card-body h3 { font-size: 0.95rem; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+  .card-body h3 a { color: var(--text); text-decoration: none; }
+  .card-body h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 8px; }
+  .meta { display: flex; gap: 10px; align-items: center; font-size: 0.78rem; color: var(--muted); }
+  .source {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+  }
+  .time { color: var(--muted); }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* Restaurant sections */
+  .borough-section {
+    margin-bottom: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .borough-section .section-title { font-size: 1.05rem; }
+
+  .borough-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 700px) { .borough-grid { grid-template-columns: 1fr; } }
+
+  .col-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .open-title  { color: var(--green); background: rgba(63,185,80,.08); border: 1px solid rgba(63,185,80,.2); }
+  .close-title { color: var(--red);   background: rgba(248,81,73,.08);  border: 1px solid rgba(248,81,73,.2); }
+
+  .rest-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .rest-item {
+    padding: 10px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.88rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .rest-item a { color: var(--text); text-decoration: none; font-weight: 500; line-height: 1.4; }
+  .rest-item a:hover { color: var(--accent); text-decoration: underline; }
+  .rest-meta { font-size: 0.75rem; color: var(--muted); }
+  .rest-item.empty { color: var(--muted); font-style: italic; border-style: dashed; }
+
+  /* General restaurant news */
+  .rest-news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .rest-news-card {
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color .15s;
+  }
+  .rest-news-card:hover { border-color: var(--gold); }
+  .rest-news-card h3 { font-size: 0.9rem; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+  .rest-news-card h3 a { color: var(--text); text-decoration: none; }
+  .rest-news-card h3 a:hover { color: var(--gold); text-decoration: underline; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 24px 40px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>&#x2600;&#xFE0F; Morning <span>Intelligence Brief</span></h1>
+  <div class="header-meta">
+    <strong>Monday, May 11, 2026</strong>
+    Generated 12:34 PM UTC
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <a href="#domestic"      class="active">&#x1F1FA;&#x1F1F8; Domestic</a>
+  <a href="#international">&#x1F30D; International</a>
+  <a href="#restaurant-news">&#x1F374; NYC Restaurant News</a>
+  <a href="#manhattan">&#x1F5FD; Manhattan</a>
+  <a href="#brooklyn">&#x1F309; Brooklyn</a>
+  <a href="#queens">&#x1F451; Queens</a>
+</nav>
+
+<main>
+
+  <!-- ── NEWS ─────────────────────────────────────────── -->
+  <div class="news-grid">
+    <div class="news-panel" id="domestic">
+      <h2 class="section-title">
+        &#x1F1FA;&#x1F1F8; Top Domestic Stories
+        <span class="badge">Top 5</span>
+      </h2>
+      
+      <article class="news-card">
+        <div class="card-num">1</div>
+        <div class="card-body">
+          <h3><a href="https://apnews.com" target="_blank" rel="noopener">Senate Passes Bipartisan Infrastructure Maintenance Bill</a></h3>
+          <p class="desc">The bill, backed by members of both parties, allocates $85 billion toward road, bridge, and rail upgrades across 42 states.</p>
+          <div class="meta"><span class="source">AP News</span><span class="time">11:34 AM UTC</span></div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="card-num">2</div>
+        <div class="card-body">
+          <h3><a href="https://wsj.com" target="_blank" rel="noopener">Fed Signals Possible Rate Hold Through Summer Amid Cooling Inflation</a></h3>
+          <p class="desc">Federal Reserve officials suggested they may pause rate adjustments after new CPI data showed inflation easing to a two-year low.</p>
+          <div class="meta"><span class="source">WSJ</span><span class="time">10:34 AM UTC</span></div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="card-num">3</div>
+        <div class="card-body">
+          <h3><a href="https://npr.org" target="_blank" rel="noopener">Supreme Court Hears Arguments on Social Media Content Moderation Case</a></h3>
+          <p class="desc">Justices questioned both sides in a landmark case that could reshape how platforms police speech online.</p>
+          <div class="meta"><span class="source">NPR</span><span class="time">9:34 AM UTC</span></div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="card-num">4</div>
+        <div class="card-body">
+          <h3><a href="https://latimes.com" target="_blank" rel="noopener">Wildfire Season Begins Early in Southern California; Evacuations Ordered</a></h3>
+          <p class="desc">High winds and dry conditions prompted mandatory evacuations in parts of Los Angeles and San Bernardino counties.</p>
+          <div class="meta"><span class="source">LA Times</span><span class="time">8:34 AM UTC</span></div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="card-num">5</div>
+        <div class="card-body">
+          <h3><a href="https://reuters.com" target="_blank" rel="noopener">US Manufacturing Output Rises 0.8% in April, Beating Forecasts</a></h3>
+          <p class="desc">Factory production expanded for the third consecutive month, driven by automotive and electronics sectors.</p>
+          <div class="meta"><span class="source">Reuters</span><span class="time">7:34 AM UTC</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="news-panel" id="international">
+      <h2 class="section-title">
+        &#x1F30D; Top International Stories
+        <span class="badge">Top 5</span>
+      </h2>
+      
+      <article class="news-card">
+        <div class="card-num">1</div>
+        <div class="card-body">
+          <h3><a href="https://bbc.com/news/world" target="_blank" rel="noopener">G7 Leaders Agree on New Framework for AI Governance</a></h3>
+          <p class="desc">Finance and tech ministers reached a non-binding accord on transparency requirements for large AI models deployed in critical sectors.</p>
+          <div class="meta"><span class="source">BBC World</span><span class="time">11:34 AM UTC</span></div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="card-num">2</div>
+        <div class="card-body">
+          <h3><a href="https://reuters.com/world" target="_blank" rel="noopener">Ceasefire Holds in Regional Conflict as UN Monitors Deploy</a></h3>
+          <p class="desc">United Nations peacekeepers moved into buffer zones after a 72-hour ceasefire appeared to hold, with both sides withdrawing heavy weapons.</p>
+          <div class="meta"><span class="source">Reuters</span><span class="time">10:34 AM UTC</span></div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="card-num">3</div>
+        <div class="card-body">
+          <h3><a href="https://ft.com" target="_blank" rel="noopener">European Central Bank Cuts Rates for Third Time This Year</a></h3>
+          <p class="desc">The ECB trimmed its benchmark rate by 25 basis points, citing sluggish growth across the eurozone&#x27;s largest economies.</p>
+          <div class="meta"><span class="source">FT</span><span class="time">9:34 AM UTC</span></div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="card-num">4</div>
+        <div class="card-body">
+          <h3><a href="https://nytimes.com/world" target="_blank" rel="noopener">Taiwan Strait Tensions Ease After Diplomatic Talks in Singapore</a></h3>
+          <p class="desc">Back-channel negotiations between US and Chinese envoys produced a joint statement pledging to avoid provocative military maneuvers.</p>
+          <div class="meta"><span class="source">NYT World</span><span class="time">8:34 AM UTC</span></div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="card-num">5</div>
+        <div class="card-body">
+          <h3><a href="https://bbc.com/science" target="_blank" rel="noopener">India Launches Ambitious Lunar Mission to Explore South Pole Water Ice</a></h3>
+          <p class="desc">The ISRO mission, carrying six instruments, is targeting a permanently shadowed crater believed to contain significant ice deposits.</p>
+          <div class="meta"><span class="source">BBC Science</span><span class="time">7:34 AM UTC</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ── RESTAURANT NEWS ────────────────────────────── -->
+  <section id="restaurant-news">
+    <h2 class="section-title">
+      &#x1F374; NYC Metro Restaurant News
+      <span class="badge">Latest</span>
+    </h2>
+    <div class="rest-news-grid">
+      <div class="rest-news-card">
+              <h3><a href="https://ny.eater.com" target="_blank" rel="noopener">Eater NY&#x27;s Most Anticipated Restaurant Openings of the Month</a></h3>
+              <div class="meta">
+                <span class="source">Eater NY</span>
+                <span class="time">5/11</span>
+              </div>
+            </div><div class="rest-news-card">
+              <h3><a href="https://ny.eater.com" target="_blank" rel="noopener">NYC&#x27;s Hottest New Restaurants Right Now, Ranked</a></h3>
+              <div class="meta">
+                <span class="source">Eater NY</span>
+                <span class="time">5/11</span>
+              </div>
+            </div><div class="rest-news-card">
+              <h3><a href="https://ny.grubstreet.com" target="_blank" rel="noopener">The Best New Bars and Restaurants in New York This Week</a></h3>
+              <div class="meta">
+                <span class="source">Grub Street</span>
+                <span class="time">5/11</span>
+              </div>
+            </div><div class="rest-news-card">
+              <h3><a href="https://ny.eater.com" target="_blank" rel="noopener">James Beard Award Nominees Include Several NYC Chefs</a></h3>
+              <div class="meta">
+                <span class="source">Eater NY</span>
+                <span class="time">5/11</span>
+              </div>
+            </div><div class="rest-news-card">
+              <h3><a href="https://ny.grubstreet.com" target="_blank" rel="noopener">NYC Health Department Releases Spring Restaurant Inspection Scores</a></h3>
+              <div class="meta">
+                <span class="source">Grub Street</span>
+                <span class="time">5/10</span>
+              </div>
+            </div>
+    </div>
+  </section>
+
+  <!-- ── BOROUGH OPENINGS / CLOSINGS ───────────────── -->
+  <section id="manhattan">
+    <section class="borough-section">
+      <h2 class="section-title">&#x1F5FD; Manhattan</h2>
+      <div class="borough-grid">
+        <div class="borough-col">
+          <h3 class="col-title open-title">&#x1F511; New Openings</h3>
+          <ul class="rest-list">
+        <li class="rest-item">
+          <a href="https://ny.eater.com" target="_blank" rel="noopener">Hiraeth Opens in the West Village, Bringing Modern Welsh Cuisine to NYC</a>
+          <span class="rest-meta">Eater NY · 5/11</span>
+        </li>
+        <li class="rest-item">
+          <a href="https://ny.grubstreet.com" target="_blank" rel="noopener">Souk Opens on the Upper East Side with Levantine Small Plates</a>
+          <span class="rest-meta">Grub Street · 5/10</span>
+        </li>
+        <li class="rest-item">
+          <a href="https://ny.eater.com" target="_blank" rel="noopener">Nomad&#x27;s Newest: Botanica Opens with Garden-to-Table Tasting Menu</a>
+          <span class="rest-meta">Eater NY · 5/10</span>
+        </li></ul>
+        </div>
+        <div class="borough-col">
+          <h3 class="col-title close-title">&#x1F510; Closings</h3>
+          <ul class="rest-list">
+        <li class="rest-item">
+          <a href="https://ny.eater.com" target="_blank" rel="noopener">After 22 Years, Perilla in the West Village Closes Its Doors</a>
+          <span class="rest-meta">Eater NY · 5/10</span>
+        </li>
+        <li class="rest-item">
+          <a href="https://ny.grubstreet.com" target="_blank" rel="noopener">Soho&#x27;s Mercer Kitchen Announces It Will Close at End of Month</a>
+          <span class="rest-meta">Grub Street · 5/9</span>
+        </li></ul>
+        </div>
+      </div>
+    </section></section>
+  <section id="brooklyn">
+    <section class="borough-section">
+      <h2 class="section-title">&#x1F309; Brooklyn</h2>
+      <div class="borough-grid">
+        <div class="borough-col">
+          <h3 class="col-title open-title">&#x1F511; New Openings</h3>
+          <ul class="rest-list">
+        <li class="rest-item">
+          <a href="https://ny.eater.com" target="_blank" rel="noopener">Beso Opens in Park Slope, a Neighborhood Spot for Spanish Tapas</a>
+          <span class="rest-meta">Eater NY · 5/11</span>
+        </li>
+        <li class="rest-item">
+          <a href="https://ny.grubstreet.com" target="_blank" rel="noopener">Crown Heights Welcomes Bake &amp; Stew, a Trinidadian-American Bakery</a>
+          <span class="rest-meta">Grub Street · 5/10</span>
+        </li></ul>
+        </div>
+        <div class="borough-col">
+          <h3 class="col-title close-title">&#x1F510; Closings</h3>
+          <ul class="rest-list">
+        <li class="rest-item">
+          <a href="https://ny.eater.com" target="_blank" rel="noopener">Beloved Williamsburg Ramen Shop Yuji Ramen to Close After 11 Years</a>
+          <span class="rest-meta">Eater NY · 5/8</span>
+        </li></ul>
+        </div>
+      </div>
+    </section></section>
+  <section id="queens">
+    <section class="borough-section">
+      <h2 class="section-title">&#x1F451; Queens</h2>
+      <div class="borough-grid">
+        <div class="borough-col">
+          <h3 class="col-title open-title">&#x1F511; New Openings</h3>
+          <ul class="rest-list">
+        <li class="rest-item">
+          <a href="https://ny.eater.com" target="_blank" rel="noopener">Astoria Gets a New Greek Seafood Taverna: Thalassa on Ditmars</a>
+          <span class="rest-meta">Eater NY · 5/10</span>
+        </li>
+        <li class="rest-item">
+          <a href="https://ny.grubstreet.com" target="_blank" rel="noopener">Flushing&#x27;s Latest: Sichuan Noodle House Grand Opening on Main St</a>
+          <span class="rest-meta">Grub Street · 5/9</span>
+        </li></ul>
+        </div>
+        <div class="borough-col">
+          <h3 class="col-title close-title">&#x1F510; Closings</h3>
+          <ul class="rest-list">
+        <li class="rest-item">
+          <a href="https://ny.grubstreet.com" target="_blank" rel="noopener">Long-Running Jackson Heights Indian Restaurant Spice Garden Closes</a>
+          <span class="rest-meta">Grub Street · 5/7</span>
+        </li></ul>
+        </div>
+      </div>
+    </section></section>
+
+</main>
+
+<footer>
+  Morning Brief &mdash; updated daily at 7:00 AM &mdash;
+  Sources: NPR, NYT, BBC, Reuters &bull; Eater NY &bull; Grub Street &nbsp;|&nbsp;
+  <a href="https://github.com/pete-2112/pete-2112">pete-2112/pete-2112</a>
+</footer>
+
+</body>
+</html>
